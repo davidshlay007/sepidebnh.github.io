@@ -1,0 +1,20 @@
+LINUX QUIZ APPLICATION - AUTOMATED TEST RESULTS
+==============================================
+
+1. Bash syntax check for quiz.sh: PASS
+2. Bash syntax check for questions.sh: PASS
+3. Bash syntax check for quiz_functions.sh: PASS
+4. Help command (--help): PASS
+5. Version command (--version): PASS
+6. Unknown command-line option handling: PASS
+7. Main menu input validation: PASS
+8. Quiz answer validation: PASS
+9. Score calculation using ten correct answers: PASS
+10. Percentage calculation: PASS
+11. Pass/fail result display: PASS
+
+Test environment:
+- Bash shell
+- Automated checks performed before upload
+
+Overall: ALL LISTED CHECKS PASSED
