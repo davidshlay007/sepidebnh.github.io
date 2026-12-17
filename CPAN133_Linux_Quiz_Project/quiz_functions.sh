@@ -29,14 +29,52 @@ show_last_score() {
 ask_question() {
     local number="$1"
     local answer
+    local correct_choice
+    local correct_text
+    local j
+    local k
+    local temp
+    local correct_letter
+    local -a options
+
+    # Copy the four choices, then shuffle them for this question.
+    options=("${CHOICE_A[$number]}" "${CHOICE_B[$number]}" "${CHOICE_C[$number]}" "${CHOICE_D[$number]}")
+
+    case "${ANSWERS[$number]}" in
+        A) correct_text="${CHOICE_A[$number]}" ;;
+        B) correct_text="${CHOICE_B[$number]}" ;;
+        C) correct_text="${CHOICE_C[$number]}" ;;
+        D) correct_text="${CHOICE_D[$number]}" ;;
+    esac
+
+    # Fisher-Yates shuffle using Bash's built-in RANDOM variable.
+    for ((j=3; j>0; j--)); do
+        k=$((RANDOM % (j + 1)))
+        temp="${options[$j]}"
+        options[$j]="${options[$k]}"
+        options[$k]="$temp"
+    done
+
+    # Find the new letter for the correct answer after shuffling.
+    for ((j=0; j<4; j++)); do
+        if [ "${options[$j]}" = "$correct_text" ]; then
+            case "$j" in
+                0) correct_letter="A" ;;
+                1) correct_letter="B" ;;
+                2) correct_letter="C" ;;
+                3) correct_letter="D" ;;
+            esac
+            break
+        fi
+    done
 
     echo
     echo "Question $((number + 1)):"
     echo "${QUESTIONS[$number]}"
-    echo "A) ${CHOICE_A[$number]}"
-    echo "B) ${CHOICE_B[$number]}"
-    echo "C) ${CHOICE_C[$number]}"
-    echo "D) ${CHOICE_D[$number]}"
+    echo "A) ${options[0]}"
+    echo "B) ${options[1]}"
+    echo "C) ${options[2]}"
+    echo "D) ${options[3]}"
 
     while true; do
         read -r -p "Your answer (A/B/C/D): " answer
@@ -47,11 +85,11 @@ ask_question() {
         esac
     done
 
-    if [ "$answer" = "${ANSWERS[$number]}" ]; then
+    if [ "$answer" = "$correct_letter" ]; then
         echo "Correct!"
         return 0
     else
-        echo "Incorrect. The correct answer is ${ANSWERS[$number]}."
+        echo "Incorrect. The correct answer is $correct_letter) $correct_text."
         return 1
     fi
 }
